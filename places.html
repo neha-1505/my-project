@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pune Smart Tourism</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+ margin:0;
+ font-family:'Poppins', Arial;
+ color:white;
+ background:url("images/bg.jpg") no-repeat center/cover;
+}
+
+h1{
+ text-align:center;
+ font-size:38px;
+ text-shadow:0 0 10px rgba(0,0,0,0.6);
+}
+
+h2{
+ text-align:center;
+ color:#f1f1f1;
+}
+
+.container{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+}
+
+.box{
+ background:rgba(0,0,0,0.6);
+ margin:10px;
+ padding:15px 25px;
+ border-radius:25px;
+ cursor:pointer;
+ min-width:160px;
+ text-align:center;
+ font-weight:bold;
+ transition:0.3s;
+}
+
+.box:hover{
+ background:#ff7a18;
+ transform:scale(1.05);
+}
+
+.info{
+ background:rgba(0,0,0,0.75);
+ padding:20px;
+ margin:20px;
+ border-radius:15px;
+ animation:popup 0.4s ease;
+}
+
+img{
+ width:240px;
+ height:150px;
+ object-fit:cover;
+ border-radius:10px;
+ display:block;
+ margin:auto;
+ margin-bottom:10px;
+}
+
+@keyframes popup{
+ from{opacity:0; transform:scale(0.8);}
+ to{opacity:1; transform:scale(1);}
+}
+
+input{
+ padding:8px;
+ border-radius:8px;
+ border:none;
+}
+
+button{
+ padding:8px 15px;
+ border:none;
+ border-radius:8px;
+ background:#ff7a18;
+ color:white;
+ cursor:pointer;
+}
+body{
+ margin:0;
+ font-family:'Poppins', Arial;
+ color:white;
+
+/* 🌈 Gradient + image mix */
+background:
+ linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+ url("images/bg.jpg") no-repeat center/cover;
+
+}
+
+/* ✨ Heading glow */
+h1{
+ text-align:center;
+ font-size:42px;
+ color:#ffffff;
+ letter-spacing:1px;
+ text-shadow:0 0 20px rgba(0,0,0,0.8);
+}
+
+/* 🧊 Glass effect buttons */
+.box{
+ background:rgba(255,255,255,0.1);
+ backdrop-filter: blur(10px);
+ border:1px solid rgba(255,255,255,0.2);
+ margin:10px;
+ padding:15px 25px;
+ border-radius:25px;
+ cursor:pointer;
+ min-width:160px;
+ text-align:center;
+ font-weight:bold;
+ transition:0.3s;
+}
+
+/* 🔥 Hover animation */
+.box:hover{
+ background:linear-gradient(45deg,#ff7a18,#ffb347);
+ transform:scale(1.08);
+}
+
+/* 📦 Info card */
+.info{
+ background:rgba(0,0,0,0.65);
+ padding:20px;
+ margin:20px;
+ border-radius:15px;
+ animation:popup 0.4s ease;
+ box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+/* 🖼 Image styling */
+img{
+ width:220px;
+ height:140px;
+ object-fit:cover;
+ border-radius:12px;
+ display:block;
+ margin:auto;
+ margin-bottom:10px;
+ transition:0.3s;
+}
+
+img:hover{
+ transform:scale(1.05);
+}
+ /* 🚀 Special feature buttons */
+.container:nth-of-type(2) .box{
+ background:linear-gradient(45deg,#36d1dc,#5b86e5);
+}
+
+.container:nth-of-type(2) .box:hover{
+ background:linear-gradient(45deg,#ff512f,#dd2476);
+}
+.info{
+ animation:fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn{
+ from{opacity:0; transform:translateY(20px);}
+ to{opacity:1; transform:translateY(0);}
+}
+.box:active{
+ transform:scale(0.95);
+}
+.light{
+ background:white;
+ color:black;
+}
+</style>
+
+</head>
+
+<body>
+    <button onclick="toggleMode()">🌙 Mode</button>
+    <button onclick="startVoice()">🎤 Speak</button>
+<p id="voiceResult"></p>
+
+<h1>🌍 Pune Smart Tourism</h1>
+
+<div class="container">
+<div class="box" onclick="showPlaces()">Places</div>
+<div class="box" onclick="showShopping()">Shopping</div>
+<div class="box" onclick="showFood()">Food</div>
+</div>
+
+<div class="container">
+<div class="box" onclick="goPlanner()">Smart Planner</div>
+<div class="box" onclick="goRoute()">Route Guide</div>
+<div class="box" onclick="goTodo()">To-Do List</div>
+</div>
+
+<div class="box" onclick="openSmart()">Smart Features</div>
+
+<div id="main"></div>
+
+<script>
+    
+
+
+// ---------- DISTANCE ----------
+function getData(loc){
+loc=loc.toLowerCase();
+
+if(loc.includes("pimpri")) return {km:"15 km", bus:"₹40", metro:"₹30", cab:"₹250"};
+if(loc.includes("nigdi")) return {km:"20 km", bus:"₹50", metro:"₹40", cab:"₹300"};
+if(loc.includes("bhosari")) return {km:"18 km", bus:"₹45", metro:"₹35", cab:"₹270"};
+
+return {km:"18 km", bus:"₹40", metro:"₹30", cab:"₹250"};
+}
+
+// ---------- PLACES ----------
+function showPlaces(){
+
+document.getElementById("main").innerHTML=`
+<h2>Select Place</h2>
+
+<div class="container">
+<div class="box" onclick="ask('dagdusheth')">Dagdusheth</div>
+<div class="box" onclick="ask('shaniwar')">Shaniwar Wada</div>
+<div class="box" onclick="ask('saras')">Saras Baug</div>
+<div class="box" onclick="ask('parvati')">Parvati Hill</div>
+<div class="box" onclick="ask('katraj')">Katraj Zoo</div>
+<div class="box" onclick="ask('aga')">Aga Khan Palace</div>
+<div class="box" onclick="ask('pashan')">Pashan Lake</div>
+<div class="box" onclick="ask('camp')">Camp Area</div>
+<div class="box" onclick="ask('fc')">FC Road</div>
+<div class="box" onclick="ask('lalmahal')">Lal Mahal</div>
+</div>
+
+<div id="details"></div>`;
+}
+
+function ask(place){
+document.getElementById("details").innerHTML=`
+<div class="info">
+Enter Location (Pimpri / Nigdi / Bhosari)<br><br>
+<input id="loc">
+<button onclick="showPlace('${place}')">Show</button>
+</div>`;
+}
+function showPlace(place){
+
+let locInput = document.getElementById("loc");
+let loc = locInput ? locInput.value : "pimpri"; // ✅ correct
+
+let d = getData(loc);
+
+
+let data = {
+
+
+
+
+dagdusheth:`<img src="images/dagdusheth.jpg"><h2>Dagdusheth Ganpati</h2><p>Distance: ${d.km}</p><p>Bus ${d.bus} | Metro ${d.metro} | Cab ${d.cab}</p><p>Famous Ganpati temple in Pune with grand celebrations and heavy crowd during festivals.</p>
+<p>Nearby: Shaniwar Wada, Lal Mahal | Food: Kaka Halwai, Vaishali</p>
+<a href="https://maps.google.com/?q=dagdusheth pune">Map</a>`,
+
+shaniwar:`<img src="images/shaniwar.jpg"><h2>Shaniwar Wada</h2><p>Distance: ${d.km}</p><p>Historic fort of Peshwas.</p><a href="https://maps.google.com/?q=shaniwar wada pune">Map</a>`,
+
+saras:`<img src="images/saras.jpg"><h2>Saras Baug</h2><p>Distance: ${d.km}</p><a href="https://maps.google.com/?q=saras baug pune">Map</a>`,
+
+parvati:`<img src="images/parvati.jpg"><h2>Parvati Hill</h2><p>Distance: ${d.km}</p><a href="https://maps.google.com/?q=parvati hill pune">Map</a>`,
+
+katraj:`<img src="images/katraj.jpg"><h2>Katraj Zoo</h2><p>Distance: ${d.km}</p><a href="https://maps.google.com/?q=katraj zoo pune">Map</a>`,
+
+aga:`<img src="images/aga.jpg"><h2>Aga Khan Palace</h2><p>Distance: ${d.km}</p><a href="https://maps.google.com/?q=aga khan palace pune">Map</a>`,
+
+pashan:`<img src="images/pashan.jpg"><h2>Pashan Lake</h2><p>Distance: ${d.km}</p><a href="https://maps.google.com/?q=pashan lake pune">Map</a>`,
+
+camp:`<img src="images/camp.jpg"><h2>Camp Area</h2><a href="https://maps.google.com/?q=camp pune">Map</a>`,
+
+fc:`<img src="images/fc.jpg"><h2>FC Road</h2><a href="https://maps.google.com/?q=fc road pune">Map</a>`,
+
+lalmahal:`<img src="images/lalmahal.jpg"><h2>Lal Mahal</h2><a href="https://maps.google.com/?q=lal mahal pune">Map</a>`
+};
+
+document.getElementById("details").innerHTML=`<div class="info">${data[place]}</div>`;
+}
+
+// ---------- SHOPPING ----------
+function showShopping(){
+document.getElementById("main").innerHTML=`
+
+<h2>Street Shopping</h2>
+<div class="container">
+<div class="box" onclick="shop('tulshi')">Tulshibaug</div>
+<div class="box" onclick="shop('fc')">FC Road</div>
+<div class="box" onclick="shop('laxmi')">Laxmi Road</div>
+<div class="box" onclick="shop('camp')">Camp</div>
+<div class="box" onclick="shop('kokane')">Kokane Chowk</div>
+</div>
+
+<h2>Luxury Shopping</h2>
+<div class="container">
+<div class="box" onclick="shop('phoenix')">Phoenix Mall</div>
+<div class="box" onclick="shop('amanora')">Amanora Mall</div>
+<div class="box" onclick="shop('seasons')">Seasons Mall</div>
+<div class="box" onclick="shop('elpro')">Elpro Mall</div>
+<div class="box" onclick="shop('westend')">Westend Mall</div>
+</div>
+
+<div id="shopDetails"></div>
+
+<div class="container">
+<div class="box" onclick="openSmart()">Smart Planner 🚀</div>
+</div>
+`;
+}
+
+// ✅ ONLY FIX ADDED HERE
+function shop(name){
+let data={
+
+tulshi:`<img src="images/tulshi.jpg"><h2>Tulshibaug</h2><p>Famous for jewellery and sarees.</p><a href="https://maps.google.com/?q=tulshibaug pune">Map</a>`,
+
+fc:`<img src="images/fc_shop.jpg"><h2>FC Road</h2><p>Trendy shopping street.</p><a href="https://maps.google.com/?q=fc road pune">Map</a>`,
+
+laxmi:`<img src="images/laxmi.jpg"><h2>Laxmi Road</h2><p>Wedding shopping street.</p><a href="https://maps.google.com/?q=laxmi road pune">Map</a>`,
+
+camp:`<img src="images/camp.jpg"><h2>Camp</h2><p>Fashion shopping area.</p><a href="https://maps.google.com/?q=camp pune">Map</a>`,
+
+kokane:`<img src="images/kokane.jpg"><h2>Kokane Chowk</h2><p>Budget shopping.</p><a href="https://maps.google.com/?q=kokane chowk pune">Map</a>`,
+
+phoenix:`<img src="images/phoenix.jpg"><h2>Phoenix Mall</h2><p>Zara, H&M.</p><a href="https://maps.google.com/?q=phoenix mall pune">Map</a>`,
+
+amanora:`<img src="images/amanora.jpg"><h2>Amanora Mall</h2><p>Shopping & movies.</p><a href="https://maps.google.com/?q=amanora mall pune">Map</a>`,
+
+seasons:`<img src="images/seasons.jpg"><h2>Seasons Mall</h2><p>Modern brands.</p><a href="https://maps.google.com/?q=seasons mall pune">Map</a>`,
+
+elpro:`<img src="images/elpro.jpg"><h2>Elpro Mall</h2><p>Pimpri mall.</p><a href="https://maps.google.com/?q=elpro mall pune">Map</a>`,
+
+westend:`<img src="images/westend.jpg"><h2>Westend Mall</h2><p>Premium mall.</p><a href="https://maps.google.com/?q=westend mall pune">Map</a>`
+};
+
+document.getElementById("shopDetails").innerHTML=`<div class="info">${data[name]}</div>`;
+}
+
+// ---------- FOOD ----------
+function showFood(){
+document.getElementById("main").innerHTML=`
+
+<h2>Select Food Type</h2>
+
+<div class="container">
+<div class="box" onclick="showVeg()">Veg 🍃</div>
+<div class="box" onclick="showNonVeg()">Non-Veg 🍗</div>
+</div>
+
+<div id="foodList"></div>
+<div id="foodDetails"></div>
+
+`;
+}
+function showVeg(){
+document.getElementById("foodList").innerHTML=`
+<h2>Veg Hotels</h2>
+
+<div class="container">
+<div class="box" onclick="food('vaishali')">Vaishali</div>
+<div class="box" onclick="food('wadeshwar')">Wadeshwar</div>
+<div class="box" onclick="food('durga')">Cafe Durga</div>
+<div class="box" onclick="food('bedekar')">Bedekar Misal</div>
+<div class="box" onclick="food('ramnath')">Ramnath</div>
+</div>
+`;
+}
+
+function showNonVeg(){
+document.getElementById("foodList").innerHTML=`
+<h2>Non-Veg Hotels</h2>
+
+<div class="container">
+<div class="box" onclick="food('sp')">SP Biryani</div>
+<div class="box" onclick="food('pk')">PK Biryani</div>
+<div class="box" onclick="food('george')">George</div>
+<div class="box" onclick="food('bbq')">BBQ Nation</div>
+<div class="box" onclick="food('arabian')">Arabian</div>
+</div>
+`;
+}
+
+function food(name){
+let data={
+
+vaishali:`<img src="images/vaishali.jpg"><h2>Vaishali</h2><p>Famous for dosa and coffee.</p><a href="https://maps.google.com/?q=vaishali pune">Map</a>`,
+
+wadeshwar:`<img src="images/wadeshwar.jpg"><h2>Wadeshwar</h2><p>Best veg breakfast.</p><a href="https://maps.google.com/?q=wadeshwar pune">Map</a>`,
+
+durga:`<img src="images/durga.jpg"><h2>Cafe Durga</h2><p>Cold coffee famous.</p><a href="https://maps.google.com/?q=cafe durga pune">Map</a>`,
+
+bedekar:`<img src="images/bedekar.jpg"><h2>Bedekar Misal</h2><p>Spicy misal.</p><a href="https://maps.google.com/?q=bedekar pune">Map</a>`,
+
+ramnath:`<img src="images/ramnath.jpg"><h2>Ramnath</h2><p>Snacks center.</p><a href="https://maps.google.com/?q=ramnath pune">Map</a>`,
+
+sp:`<img src="images/sp.jpg"><h2>SP Biryani</h2><p>Chicken biryani.</p><a href="https://maps.google.com/?q=sp biryani pune">Map</a>`,
+
+pk:`<img src="images/pk.jpg"><h2>PK Biryani</h2><p>Mutton biryani.</p><a href="https://maps.google.com/?q=pk biryani pune">Map</a>`,
+
+george:`<img src="images/george.jpg"><h2>George</h2><p>Non-veg dishes.</p><a href="https://maps.google.com/?q=george pune">Map</a>`,
+
+bbq:`<img src="images/bbq.jpg"><h2>BBQ Nation</h2><p>Buffet.</p><a href="https://maps.google.com/?q=bbq nation pune">Map</a>`,
+
+arabian:`<img src="images/arabian.jpg"><h2>Arabian</h2><p>Arabian cuisine.</p><a href="https://maps.google.com/?q=arabian pune">Map</a>`
+};
+
+document.getElementById("foodDetails").innerHTML=
+`<div class="info">${data[name]}</div>`;
+}
+
+// ---------- NAVIGATION ----------
+function goPlanner(){window.location.href="planner.html";}
+function goRoute(){window.location.href="route.html";}
+function goTodo(){window.location.href="todo.html";}
+function openSmart(){window.location.href="smart.html";}
+let lang = localStorage.getItem("lang");
+
+if(lang === "mr"){
+ document.body.innerHTML = document.body.innerHTML.replace("Places","ठिकाणे");
+}
+else if(lang === "hi"){
+ document.body.innerHTML = document.body.innerHTML.replace("Places","स्थान");
+}
+function startVoice(){
+
+const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+let lang = localStorage.getItem("lang");
+
+if(lang==="mr") recognition.lang="mr-IN";
+else if(lang==="hi") recognition.lang="hi-IN";
+else recognition.lang="en-IN";
+
+recognition.start();
+
+recognition.onresult = function(event){
+
+let text = event.results[0][0].transcript.toLowerCase();
+
+document.getElementById("voiceResult").innerText = text;
+
+if(text.includes("dagdusheth") || text.includes("दगडू")){
+ showPlace("dagdusheth");
+}
+else if(text.includes("shaniwar") || text.includes("शनिवार")){
+ showPlace("shaniwar");
+}
+else{
+ document.getElementById("voiceResult").innerText="Try Again";
+}
+
+};
+
+}
+function toggleMode(){
+ document.body.classList.toggle("light");
+}
+
+</script>
+
+</body>
+</html>

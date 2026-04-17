@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Route Planner</title>
+
+<style>
+body{
+ font-family:Arial;
+ margin:0;
+ background:linear-gradient(to right,#11998e,#38ef7d);
+ text-align:center;
+ color:white;
+}
+
+h2{margin-top:30px;}
+
+input{
+ padding:10px;
+ margin:10px;
+ border:none;
+ border-radius:8px;
+ width:200px;
+}
+
+button{
+ padding:10px 20px;
+ border:none;
+ border-radius:8px;
+ background:#ff5722;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:hover{
+ background:#e64a19;
+}
+
+/* route cards */
+.routes{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ margin-top:30px;
+}
+
+.card{
+ background:rgba(255,255,255,0.2);
+ padding:20px;
+ margin:10px;
+ border-radius:12px;
+ width:200px;
+ transition:0.3s;
+}
+
+.card:hover{
+ transform:scale(1.1);
+ background:rgba(255,255,255,0.3);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Route Planner</h2>
+
+<input id="from" placeholder="From (Pimpri)">
+<input id="to" placeholder="To (Dagdusheth)">
+<button onclick="getRoute()">Show Routes</button>
+
+<div id="route"></div>
+
+<script>
+
+function getRoute(){
+
+let output=`
+<div class="routes">
+
+<div class="card">
+<h3>🚇 Metro</h3>
+<p>Cost: ₹40</p>
+<p>Time: 25 mins</p>
+</div>
+
+<div class="card">
+<h3>🚌 Bus</h3>
+<p>Cost: ₹30</p>
+<p>Time: 40 mins</p>
+</div>
+
+<div class="card">
+<h3>🚖 Cab</h3>
+<p>Cost: ₹250</p>
+<p>Time: 30 mins</p>
+</div>
+
+</div>
+`;
+
+document.getElementById("route").innerHTML=output;
+}
+
+</script>
+
+</body>
+</html>

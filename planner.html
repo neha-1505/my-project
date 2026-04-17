@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Planner</title>
+
+<style>
+body{
+ font-family: Arial;
+ margin:0;
+ background: linear-gradient(to right,#1e3c72,#2a5298);
+ color:white;
+ text-align:center;
+}
+
+/* Heading */
+h2{
+ margin-top:40px;
+}
+
+/* Input + Button */
+input{
+ padding:10px;
+ margin:10px;
+ border-radius:8px;
+ border:none;
+ width:200px;
+}
+
+button{
+ padding:10px 20px;
+ border:none;
+ border-radius:8px;
+ background:#ff9800;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:hover{
+ background:#ff5722;
+}
+
+/* Step container */
+.steps{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ margin-top:30px;
+}
+
+/* Each step box */
+.step{
+ background:rgba(255,255,255,0.2);
+ padding:15px;
+ margin:10px;
+ border-radius:10px;
+ min-width:150px;
+ transition:0.3s;
+}
+
+.step:hover{
+ transform:scale(1.1);
+ background:rgba(255,255,255,0.3);
+}
+
+/* Arrow */
+.arrow{
+ font-size:25px;
+ margin-top:25px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Smart Travel Planner</h2>
+
+<input id="loc" placeholder="Enter Location (Pimpri)">
+<input id="age" placeholder="Enter Age">
+<button onclick="plan()">Plan Trip</button>
+
+<div id="result"></div>
+
+<script>
+
+function plan(){
+ let age=document.getElementById("age").value;
+
+ let plan=[];
+
+ if(age < 18){
+  plan=["Zoo","Saras Baug","Ice Cream","FC Road"];
+ }
+ else if(age <= 50){
+  plan=["Dagdusheth","Shaniwar Wada","Lunch","Tulshibaug","FC Road"];
+ }
+ else{
+  plan=["Aga Khan Palace","Garden Walk","Cafe","Relax"];
+ }
+
+ // create blocks
+ let output='<div class="steps">';
+
+ for(let i=0;i<plan.length;i++){
+  output+=`<div class="step">${plan[i]}</div>`;
+  
+  if(i < plan.length-1){
+   output+=`<div class="arrow">➡️</div>`;
+  }
+ }
+
+ output+='</div>';
+
+ document.getElementById("result").innerHTML=output;
+}
+
+</script>
+
+</body>
+</html>

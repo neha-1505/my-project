@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Tour Guide</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+ margin:0;
+ font-family:'Poppins',sans-serif;
+
+/* 🌄 bg image + overlay */
+background:
+ linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+ url("images/bg.jpg") no-repeat center/cover;
+
+ color:white;
+ text-align:center;
+}
+
+/* screens */
+.screen{
+ display:none;
+ height:100vh;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+}
+
+.active{
+ display:flex;
+}
+
+/* heading */
+h1{
+ font-size:50px;
+ margin-bottom:20px;
+ text-shadow:0 0 20px black;
+}
+
+h2{
+ margin-bottom:20px;
+ text-shadow:0 0 10px black;
+}
+
+/* main button */
+.btn{
+ padding:15px 40px;
+ font-size:20px;
+ border:none;
+ border-radius:30px;
+ background:linear-gradient(45deg,#ff7a18,#ffb347);
+ color:white;
+ cursor:pointer;
+ transition:0.3s;
+}
+
+.btn:hover{
+ transform:scale(1.1);
+ background:linear-gradient(45deg,#ff512f,#dd2476);
+}
+
+/* boxes */
+.box{
+ padding:15px 30px;
+ margin:10px;
+ border-radius:20px;
+ cursor:pointer;
+ font-size:18px;
+ width:220px;
+ transition:0.3s;
+ color:white;
+}
+
+/* 🎨 colors */
+.lang1{ background:linear-gradient(45deg,#36d1dc,#5b86e5); }
+.lang2{ background:linear-gradient(45deg,#11998e,#38ef7d); }
+.lang3{ background:linear-gradient(45deg,#ff512f,#dd2476); }
+
+.state1{ background:linear-gradient(45deg,#654ea3,#eaafc8); }
+.state2{ background:linear-gradient(45deg,#ff9966,#ff5e62); }
+.state3{ background:linear-gradient(45deg,#00c6ff,#0072ff); }
+.state4{ background:linear-gradient(45deg,#f7971e,#ffd200); }
+
+.city{ background:linear-gradient(45deg,#ff7a18,#ffb347); }
+
+.box:hover{
+ transform:scale(1.08);
+ box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+/* emoji animation */
+.emoji{
+ font-size:60px;
+ animation:float 2s infinite alternate;
+}
+
+@keyframes float{
+ from{transform:translateY(0);}
+ to{transform:translateY(-10px);}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 1️⃣ WELCOME -->
+<div id="screen1" class="screen active">
+<div class="emoji">🌍✈️</div>
+<h1>Welcome to Smart Tour Guide</h1>
+<button class="btn" onclick="next(2)">Start Your Journey →</button>
+</div>
+
+<!-- 2️⃣ LANGUAGE -->
+<div id="screen2" class="screen">
+<h2>Select Your Language</h2>
+
+<div class="box lang1" onclick="selectLang('en')">English</div>
+<div class="box lang2" onclick="selectLang('hi')">Hindi</div>
+<div class="box lang3" onclick="selectLang('mr')">Marathi</div>
+</div>
+
+<!-- 3️⃣ STATE -->
+<div id="screen3" class="screen">
+<h2>Select Your State</h2>
+
+<div class="box state1" onclick="openState('maharashtra')">Maharashtra</div>
+<div class="box state2">Goa</div>
+<div class="box state3">Delhi</div>
+<div class="box state4">Jaipur</div>
+</div>
+
+<!-- 4️⃣ CITY -->
+<div id="screen4" class="screen">
+<h2>Select Your City</h2>
+
+<div class="box city" onclick="openCity('pune')">Pune</div>
+<div class="box city">Mumbai</div>
+<div class="box city">Nashik</div>
+<div class="box city">Nagpur</div>
+</div>
+
+<script>
+
+// screen change
+function next(n){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById("screen"+n).classList.add("active");
+}
+
+// language select
+function selectLang(lang){
+ localStorage.setItem("lang",lang);
+ next(3);
+}
+
+// state select
+function openState(state){
+ if(state==="maharashtra"){
+  next(4);
+ }else{
+  alert("Coming Soon 🚀");
+ }
+}
+
+// city open
+function openCity(city){
+ if(city==="pune"){
+  window.location.href="places.html";
+ }else{
+  alert("Coming Soon 🚀");
+ }
+}
+
+</script>
+
+</body>
+</html>

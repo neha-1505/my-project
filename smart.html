@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Tourism</title>
+
+<style>
+body{
+ font-family:Arial;
+ margin:0;
+ text-align:center;
+ transition:0.5s;
+}
+
+body.light{
+ background:linear-gradient(to right,#4facfe,#00f2fe);
+ color:black;
+}
+
+body.dark{
+ background:#121212;
+ color:white;
+}
+
+h2{margin-top:20px;}
+
+button{
+ padding:10px 20px;
+ margin:10px;
+ border:none;
+ border-radius:8px;
+ background:#ff5722;
+ color:white;
+ cursor:pointer;
+}
+
+input{
+ padding:10px;
+ margin:10px;
+ border:none;
+ border-radius:8px;
+ width:200px;
+}
+
+.card{
+ background:rgba(255,255,255,0.2);
+ padding:15px;
+ margin:10px;
+ border-radius:10px;
+ display:inline-block;
+ width:220px;
+}
+
+img{
+ width:300px;
+ height:200px;
+ border-radius:10px;
+}
+</style>
+
+</head>
+
+<body class="light">
+
+<h2>🌍 Smart Tourism System</h2>
+
+<!-- CLOCK -->
+<h3 id="time"></h3>
+
+<button onclick="toggleMode()">🌙 Toggle Mode</button>
+
+<hr>
+
+<!-- VOICE -->
+<h3>🎤 Voice Assistant</h3>
+<button onclick="startVoice()">Speak</button>
+<p id="voiceResult"></p>
+
+<hr>
+
+<!-- SEARCH -->
+<h3>🔍 Search</h3>
+<input id="searchBox" placeholder="Search places, food, shopping">
+<button onclick="search()">Search</button>
+<div id="searchResult"></div>
+
+<hr>
+
+<!-- SMART SUGGESTION -->
+<h3>💡 Smart Suggestion</h3>
+<input id="budget" placeholder="Enter Budget">
+<input id="timeInput" placeholder="Enter Time (hours)">
+<button onclick="suggest()">Suggest</button>
+<div id="suggestion"></div>
+
+<hr>
+
+<!-- IMAGE SLIDER -->
+<h3>📸 Explore Pune</h3>
+<img id="slider" src="images/dagdusheth.jpg">
+
+<hr>
+
+<!-- ROUTE -->
+<h3>🚗 Route Options</h3>
+<button onclick="route()">Show Routes</button>
+<div id="route"></div>
+
+<hr>
+
+<!-- TRAVEL TIPS -->
+<h3>💡 Travel Tips</h3>
+<div class="card">Avoid traffic (6–9 PM)</div>
+<div class="card">Best time: Morning</div>
+<div class="card">Use Metro for budget</div>
+<div class="card">Carry water</div>
+
+<script>
+
+// 🌙 Mode
+function toggleMode(){
+ document.body.classList.toggle("dark");
+ document.body.classList.toggle("light");
+}
+
+// ⏰ Clock
+setInterval(()=>{
+ document.getElementById("time").innerHTML =
+ new Date().toLocaleTimeString();
+},1000);
+
+// 🎤 Voice Assistant
+function startVoice(){
+
+const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+recognition.lang = "en-IN";
+
+recognition.start();
+
+recognition.onresult = function(event){
+
+let text = event.results[0][0].transcript.toLowerCase();
+
+document.getElementById("voiceResult").innerText = text;
+
+// ✅ SMART MATCHING
+if(text.includes("dagdusheth") || text.includes("dagdusheth ganpati")){
+ showPlace("dagdusheth");
+}
+
+else if(text.includes("shaniwar")){
+ showPlace("shaniwar");
+}
+
+else if(text.includes("saras")){
+ showPlace("saras");
+}
+
+else if(text.includes("parvati")){
+ showPlace("parvati");
+}
+
+else if(text.includes("katraj")){
+ showPlace("katraj");
+}
+
+else{
+ document.getElementById("voiceResult").innerText = "❌ Try Again";
+}
+
+};
+
+}
+// 🔊 Speak
+function speak(msg){
+ let speech = new SpeechSynthesisUtterance(msg);
+ speechSynthesis.speak(speech);
+}
+
+// 🔍 Search
+function search(){
+ let q = document.getElementById("searchBox").value.toLowerCase();
+
+ let result="";
+
+ if(q.includes("dagdusheth")){
+  result="Dagdusheth Ganpati - Famous temple";
+ }
+ else if(q.includes("fc")){
+  result="FC Road - Food + Shopping";
+ }
+ else if(q.includes("mall")){
+  result="Phoenix Mall, Seasons Mall";
+ }
+ else if(q.includes("food")){
+  result="Vaishali, Cafe Durga, SP Biryani";
+ }
+ else{
+  result="No result found";
+ }
+
+ document.getElementById("searchResult").innerHTML =
+ `<div class="card">${result}</div>`;
+}
+
+// 💡 Suggestion
+function suggest(){
+ let b=document.getElementById("budget").value;
+
+ let places="";
+
+ if(b < 500){
+  places="Saras Baug, FC Road, Tulshibaug";
+ }
+ else if(b < 1000){
+  places="Dagdusheth, Shaniwar Wada, Camp";
+ }
+ else{
+  places="Aga Khan Palace, Mall, Cafe";
+ }
+
+ document.getElementById("suggestion").innerHTML =
+ `<div class="card">${places}</div>`;
+}
+
+// 🖼️ Slider
+let imgs=[
+ "images/dagdusheth.jpg",
+ "images/shaniwar.jpg",
+ "images/saras.jpg",
+ "images/fc.jpg"
+];
+
+let i=0;
+setInterval(()=>{
+ document.getElementById("slider").src=imgs[i];
+ i=(i+1)%imgs.length;
+},2000);
+
+// 🚗 Route
+function route(){
+ document.getElementById("route").innerHTML=`
+
+ <div class="card">
+ 🚇 Metro ₹40<br>
+ <a href="https://maps.google.com" target="_blank">Map</a>
+ </div>
+
+ <div class="card">
+ 🚌 Bus ₹30<br>
+ <a href="https://maps.google.com" target="_blank">Map</a>
+ </div>
+
+ <div class="card">
+ 🚖 Cab ₹250<br>
+ <a href="https://maps.google.com" target="_blank">Map</a>
+ </div>
+
+ `;
+}
+
+</script>
+
+</body>
+</html>
